@@ -1,0 +1,344 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+:root {
+  --glass: rgba(12, 10, 30, 0.58);
+  --border: rgba(255, 255, 255, 0.15);
+  --text: #fff;
+  --muted: #c8c3dc;
+}
+body {
+  min-height: 100vh;
+  font-family:
+    Inter,
+    system-ui,
+    -apple-system,
+    Segoe UI,
+    sans-serif;
+  color: var(--text);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 28px;
+  overflow-x: hidden;
+  background: #090817;
+}
+.background {
+  position: fixed;
+  inset: 0;
+  background:
+    linear-gradient(rgba(5, 4, 15, 0.42), rgba(5, 4, 15, 0.7)),
+    url("assets/p.gif") center/cover no-repeat;
+  filter: saturate(1.1);
+  z-index: -3;
+}
+.background:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      circle at 50% 35%,
+      rgba(128, 82, 255, 0.24),
+      transparent 42%
+    ),
+    linear-gradient(180deg, transparent 35%, rgba(5, 4, 15, 0.72));
+}
+.stars,
+.stars:before,
+.stars:after {
+  position: fixed;
+  content: "";
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+.stars {
+  background-image:
+    radial-gradient(2px 2px at 15% 20%, #fff, transparent),
+    radial-gradient(1px 1px at 80% 18%, #fff, transparent),
+    radial-gradient(2px 2px at 68% 70%, #fff, transparent),
+    radial-gradient(1px 1px at 30% 78%, #fff, transparent),
+    radial-gradient(1px 1px at 90% 55%, #fff, transparent);
+  opacity: 0.45;
+}
+.card {
+  width: min(470px, 100%);
+  padding: 38px 30px 25px;
+  border: 1px solid var(--border);
+  border-radius: 30px;
+  background: var(--glass);
+  backdrop-filter: blur(18px);
+  box-shadow:
+    0 25px 80px rgba(0, 0, 0, 0.45),
+    inset 0 1px rgba(255, 255, 255, 0.08);
+  text-align: center;
+}
+.avatar-wrap {
+  position: relative;
+  width: 118px;
+  height: 118px;
+  margin: 0 auto 20px;
+}
+.avatar-ring {
+  position: absolute;
+  inset: -7px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #a875ff, #55d9ff, #ff83cf, #a875ff);
+  filter: blur(2px);
+  opacity: 0.95;
+}
+.avatar {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 5px solid #111022;
+  display: block;
+}
+h1 {
+  font-size: 31px;
+  letter-spacing: -0.5px;
+  margin-bottom: 8px;
+}
+.bio {
+  color: var(--muted);
+  line-height: 1.6;
+  font-size: 14px;
+  margin-bottom: 25px;
+}
+.support {
+  display: grid;
+  gap: 13px;
+}
+.button {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 15px 17px;
+  border-radius: 17px;
+  color: white;
+  text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  background: rgba(255, 255, 255, 0.075);
+  transition: 0.25s;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.18);
+}
+.button:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 13px 32px rgba(0, 0, 0, 0.3);
+}
+.button .icon {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.11);
+  font-size: 21px;
+}
+.button span:nth-child(2) {
+  text-align: left;
+  flex: 1;
+}
+.button strong {
+  display: block;
+  font-size: 16px;
+}
+.button small {
+  display: block;
+  color: #bbb5d0;
+  margin-top: 3px;
+}
+.arrow {
+  font-size: 19px;
+  color: #bfb8d6;
+}
+.saweria-card {
+  margin-top: 16px;
+  padding: 14px;
+  display: flex;
+  align-items: center;
+  text-align: left;
+  gap: 14px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.09),
+    rgba(255, 255, 255, 0.035)
+  );
+  overflow: hidden;
+}
+.saweria-art {
+  width: 100px;
+  height: 100px;
+  flex: 0 0 100px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.08);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.saweria-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.saweria-info {
+  flex: 1;
+}
+.saweria-info h2 {
+  font-size: 16px;
+  margin-bottom: 5px;
+}
+.saweria-info p {
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+.qr-button {
+  border: 0;
+  border-radius: 10px;
+  padding: 9px 12px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+}
+.qr-button:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #aaa3c0;
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin: 26px 0 15px;
+}
+.divider:before,
+.divider:after {
+  content: "";
+  height: 1px;
+  background: rgba(255, 255, 255, 0.13);
+  flex: 1;
+}
+.socials {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.social {
+  padding: 13px;
+  border-radius: 15px;
+  color: #fff;
+  text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.055);
+  font-weight: 600;
+  transition: 0.25s;
+}
+.social span {
+  font-size: 19px;
+  margin-right: 7px;
+}
+.social:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.11);
+}
+footer {
+  font-size: 11px;
+  color: #8f89a8;
+  margin-top: 23px;
+}
+.qr-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(10px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 20;
+}
+.qr-modal.show {
+  display: flex;
+}
+.qr-box {
+  position: relative;
+  width: min(350px, 100%);
+  padding: 25px;
+  border-radius: 25px;
+  background: #151225;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  text-align: center;
+  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.6);
+}
+.qr-box h3 {
+  font-size: 22px;
+  margin-bottom: 5px;
+}
+.qr-box p {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 17px;
+}
+.qr-box img {
+  width: 260px;
+  max-width: 100%;
+  border-radius: 12px;
+  display: block;
+  margin: auto;
+}
+.close {
+  position: absolute;
+  right: 12px;
+  top: 10px;
+  border: 0;
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  font-size: 20px;
+  cursor: pointer;
+}
+@media (max-width: 480px) {
+  body {
+    padding: 15px;
+  }
+  .card {
+    padding: 30px 20px 22px;
+    border-radius: 25px;
+  }
+  h1 {
+    font-size: 27px;
+  }
+  .socials {
+    grid-template-columns: 1fr;
+  }
+  .saweria-card {
+    align-items: flex-start;
+  }
+  .saweria-art {
+    width: 85px;
+    height: 85px;
+    flex-basis: 85px;
+  }
+}
+
+.saweria-art {
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+}
